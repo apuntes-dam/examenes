@@ -1,0 +1,73 @@
+site_name: Exámenes · Apuntes
+site_description: Apuntes de Exámenes siguiendo la estructura de la UD 1 (primer programa).
+site_url: https://apuntes-dam.github.io/examenes/
+repo_url: https://github.com/apuntes-dam/examenes
+repo_name: GitHub
+theme:
+  name: material
+  custom_dir: overrides
+  language: es
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  palette:
+    - scheme: slate
+      primary: custom
+      toggle:
+        icon: material/weather-night
+        name: Cambiar a modo claro
+    - scheme: default
+      primary: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Cambiar a modo oscuro
+  features:
+    - navigation.indexes
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+extra_css:
+  - assets/extra.css
+  - assets/lenguajes.css?v=552d68ba
+  - assets/narrador.css
+extra_javascript:
+  - assets/narrador.js
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/apuntes-dam/
+      name: Síguenos en GitHub
+copyright: Practica los Lenguajes de Programación para 1º DAM y 2º DAM · <a href="https://github.com/apuntes-dam/">Síguenos en GitHub</a>
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.details
+nav:
+  - Inicio: index.md
+  - "DIN":
+      - "Examen de prueba · Tema 1": examen-din.md
+      - "Examen de prueba · Temas 4, 5 y 6": examen-din-t456.md
+      - "Examen de desarrollo · Temas 3 y 4": examen-din-desarrollo-t34.md
+      - "Examen de desarrollo · Temas 4, 5 y 6": examen-din-desarrollo-t456.md
+      - "Hoja de repaso · Temas 1 y 2": hoja-din-t12.md
+      - "Hoja de repaso · Temas 3 y 4": hoja-din-t34.md
+      - "Hoja de repaso · Temas 3, 4 y 5": hoja-din-t345.md
+  - "PMDM":
+      - "Hoja de repaso · Temas 1 y 2": hoja-pmdm-t12.md
+  - "Acceso a Datos (ADA)":
+      - ada/index.md
+      - "Ficheros log": ada/logs.md
+      - "Predicción del examen (1.PD-B)": ada/prediccion.md
+      - "Simulador": ada/simulador.md
+  - "Aplicaciones Híbridas":
+      - "Simulador (7 temas)": examen-ah/index.md
+  - "PSP":
+      - "Simulador (Temas 0, 1 y 2)": psp/simulador.md
+  - Procesos:
+      - "Simulador de examen": simulador-examen.md
+  - "SGE":
+      - "Simulador (UD1)": sge-examen.md
