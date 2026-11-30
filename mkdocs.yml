@@ -71,3 +71,5 @@ nav:
       - "Simulador de examen": simulador-examen.md
   - "SGE":
       - "Simulador (UD1)": sge-examen.md
+  - "IPE II":
+      - "Simulacro (Tema 3)": ipe2/index.md
