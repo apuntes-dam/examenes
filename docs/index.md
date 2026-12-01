@@ -11,7 +11,7 @@ Hojas de repaso, audiolibros y simuladores tipo test de todas las asignaturas, *
 | PSP | [Ir](psp/simulador.md) | Simulador tipo test de los temas 0 (Java), 1 (procesos) y 2 (multihilos) |
 | Procesos | [Ir](simulador-examen.md) | Simulador de planificación de la CPU, con cálculos |
 | SGE | [Ir](sge-examen.md) | Simulador tipo test de la UD1 |
-| IPE II | [Ir](ipe2/index.md) | Simulacro tipo test del tema 3 (emprendimiento), con chuleta |
+| IPE II | [Ir](ipe2/index.md) | Simulacro del tema 3 (5 tipo test y 5 de responder), con chuleta |
 
 !!! info "Cómo funcionan los simuladores"
     Las preguntas salen al azar. En **Examen** hay tiempo y ves la nota al entregar; en **Repaso** cada pregunta se corrige al momento. Las que fallas se guardan en tu navegador para repasarlas después.

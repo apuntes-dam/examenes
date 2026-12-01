@@ -40,6 +40,9 @@ label{display:flex;gap:6px;align-items:center;color:var(--mute)}
 .opt.ko{border-color:var(--ko);background:var(--kob)}
 .note{background:var(--note);color:var(--note-ink);border-radius:4px;padding:9px 12px;margin-top:8px}
 .exp{background:var(--soft);border-radius:8px;padding:9px 12px;margin-top:8px}
+textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);resize:vertical}
+textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.notas{margin-top:8px}
 .fin{position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:2}
 .big{font:700 34px "Space Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
@@ -57,7 +60,7 @@ body{margin:0}
 <div class="wrap">
 <p><a href="./" style="color:var(--acc)">&larr; Volver a Exámenes</a></p>
 <h1>Simulacro IPE II, Tema 3</h1>
-<p class="sub">El emprendimiento: emprendedores, innovación y metodologías. El examen es tipo test, con 10 preguntas.</p>
+<p class="sub">El emprendimiento: emprendedores, innovación y metodologías. El examen tiene 5 preguntas tipo test y 5 de responder.</p>
 <nav>
 <button data-v="test" class="on">Simulacro</button>
 <button data-v="chuleta">Chuleta</button>
@@ -68,15 +71,16 @@ body{margin:0}
 <div class="card">
 <div class="bar">
 <select id="modo" aria-label="Qué preguntas hacer">
-<option value="10">10 preguntas, como en el examen</option>
-<option value="prob">Probabilidad alta y media (17)</option>
-<option value="all">Las 25</option>
-<option value="alta">Solo probabilidad alta (8)</option>
+<option value="examen">Como en el examen: 5 test + 5 de responder</option>
+<option value="resp">Las 10 de responder</option>
+<option value="all">Test: las 25</option>
+<option value="prob">Test: probabilidad alta y media (17)</option>
+<option value="alta">Test: solo probabilidad alta (8)</option>
 </select>
 <label><input type="checkbox" id="inst" checked> Corregir al momento</label>
 <button class="btn" id="go">Empezar de nuevo</button>
 </div>
-<p class="sub" style="margin:10px 0 0">La pista y la respuesta solo salen si las pides. Las opciones cambian de orden en cada intento.</p>
+<p class="sub" style="margin:10px 0 0">La pista y la respuesta solo salen si las pides. En las de responder te puntúas tú comparando con la respuesta modelo.</p>
 </div>
 <div id="qs"></div>
 <div id="fin" class="card fin" aria-live="polite"></div>
@@ -179,9 +183,10 @@ body{margin:0}
 <div class="card">
 <h2>Cómo usarlo</h2>
 <ol>
-<li>Haz <b>las 25</b> una vez. Es la forma de no dejar huecos.</li>
-<li>Pulsa «Repetir solo los fallos» hasta que no quede ninguno.</li>
-<li>Termina con varios de <b>10 preguntas</b>, como el examen.</li>
+<li>Haz <b>las 25 de test</b> una vez.</li>
+<li>Haz <b>las 10 de responder</b>: escribe antes de mirar la respuesta.</li>
+<li>Pulsa «Repetir las falladas» hasta que no quede ninguna.</li>
+<li>Termina con varios «Como en el examen».</li>
 </ol>
 <h2>Trampas</h2>
 <ul>
@@ -190,7 +195,8 @@ body{margin:0}
 <li>Si no sabes si los fallos restan, pregúntalo antes de empezar el examen.</li>
 </ul>
 <h2>Qué significa la probabilidad</h2>
-<p>Es una estimación hecha a ojo, no un dato de la profesora. Parte de que salgan 10 preguntas de las 25 del libro (un 40 % cada una) y sube o baja según el reparto por bloques y el peso del concepto. El modo de 10 preguntas elige más a menudo las de probabilidad alta.</p>
+<p>Es una estimación a ojo, no un dato de la profesora, así que úsala como orden de prioridad. En el examen salen 5 preguntas de test, y no se sabe si saldrán de las 25 del libro.</p>
+<p>En las de responder, «ficha 10» son las únicas preguntas abiertas de teoría que trae el libro; que salgan es una suposición. Las marcadas como «extra» se han elegido aparte.</p>
 </div>
 </section>
 </div>
@@ -224,6 +230,19 @@ const Q = [
 {n:24,p:'B',q:'Sobre el Lean Canvas:',o:['Elimina las actividades y los segmentos de cliente del Business Model Canvas','Las métricas son indicadores de si logramos resultados o hay que pivotar','Las dos son ciertas'],a:1,h:'¿De verdad desaparecen los clientes?',e:'Los segmentos de cliente se mantienen (pág. 62).'},
 {n:25,p:'M',q:'Sobre el plan de empresa:',o:['Es un modelo de gestión muy detallado de todo lo relacionado con el proyecto','Insiste en la viabilidad económica ante terceros, como bancos o inversores','Las dos son ciertas'],a:2,h:'Es detallado y mira a quien te puede prestar dinero.',e:'Ambas cosas lo definen (pág. 64).'}
 ];
+// preguntas de responder: 1 a 5 son las de la ficha 10; r es la respuesta modelo
+const W = [
+{w:1,q:'Explica por qué en Lean Startup es importante salir de la oficina y comprobar las ideas en el mundo real.',h:'¿Qué pasa si descubres el fallo cuando ya lo has hecho todo?',r:'Un plan muy detallado sirve de poco si las ideas en las que se basa no se han comprobado. Hablando con clientes, proveedores y emprendedores reales se validan las hipótesis y se ve si van bien o hay que cambiarlas antes de que sea tarde. Es el círculo crear, medir y aprender (pág. 58).'},
+{w:2,q:'Explica qué es la cultura del prototipado en el Design Thinking.',h:'Piensa en maquetas baratas que se van mejorando.',r:'Hacer prototipos que no son definitivos: muchos, rápidos, baratos e incompletos, con las funciones básicas, para que los clientes los prueben y den su opinión. Con aproximaciones sucesivas se acercan al producto que saldrá al mercado (pág. 59).'},
+{w:3,q:'Explica las técnicas del Design Thinking: Persona, mapa de empatía y POV.',h:'Quién es, qué vive por dentro y qué necesita y por qué.',r:'Persona: un arquetipo del cliente, con sus datos, el escenario en el que se mueve y sus necesidades y motivaciones. Mapa de empatía: síntesis de lo que piensa, dice, hace, siente, ve y oye, para meternos en su piel. POV (punto de vista): qué usuario, qué necesita y por qué; es la base del prototipo (pág. 60).'},
+{w:4,q:'Explica la diferencia entre segmentos de cliente, relaciones con clientes y canales en el Business Model Canvas.',h:'A quién, cómo hablo con él y cómo le llega.',r:'Segmentos de cliente: a quién nos dirigimos y qué necesita. Relaciones con clientes: cómo nos comunicamos con ellos (teléfono, correo, tienda, redes). Canales: cómo les hacemos llegar el producto (tienda propia, tienda online, distribuidores) (pág. 61).'},
+{w:5,q:'Explica los apartados del Lean Canvas: problema, solución y métricas clave.',h:'Qué le pasa, qué le doy y cómo mido si funciona.',r:'Problema: los problemas reales del cliente y las alternativas que usa hoy (en lugar de socios clave). Solución: lo que ofrecemos para resolverlos (en lugar de actividades clave). Métricas clave: indicadores que dicen si avanzamos o hay que pivotar (en lugar de recursos clave) (pág. 62).'},
+{w:6,q:'Explica la diferencia entre motivos y motivación para emprender.',h:'Detonador y dinamita.',r:'Los motivos son las razones para crear la empresa (ganar más, quedarse sin trabajo, no tener jefe). La motivación es la ilusión interna por el proyecto, la que hace seguir a pesar de las dificultades. El motivo es la chispa; la motivación, la dinamita (pág. 53 y 54).'},
+{w:7,q:'Explica qué es la zona de confort y sus tres modelos.',h:'Tres modelos: cambia lo que rodea a la zona de aprendizaje.',r:'Es la zona segura que dominamos, donde no crecemos. Modelo clásico: confort, aprendizaje y pánico; conviene salir a pasos pequeños. Optimista: confort, aprendizaje y zona mágica. Intermedio: confort, miedo, aprendizaje y crecimiento (pág. 49).'},
+{w:8,q:'Nombra las teorías del empresario y di en una frase qué defiende cada una.',h:'Son cinco; la primera habla de arriesgar el dinero.',r:'Riesgo (Knight): pone el dinero y arriesga. Innovador (Schumpeter): es quien innova. Tecnoestructura (Galbraith): son los directivos que deciden. Oportunidad (Kirzner): quien ve una oportunidad que otros no ven. Socioculturales: la incubadora y la marginación social (pág. 47).'},
+{w:9,q:'Nombra las características personales de un emprendedor.',h:'Son ocho.',r:'Creatividad e innovación, asumir el riesgo, persistencia, autoconfianza con autocrítica, capacidad de organización, capacidad de trabajo, habilidades sociales y honradez (pág. 55).'},
+{w:10,q:'Explica la diferencia entre el empresario emprendedor y el intraemprendedor.',h:'Dentro o fuera de una organización que ya existe.',r:'El empresario emprendedor crea la empresa desde el principio y asume el riesgo económico. El intraemprendedor, o emprendedor corporativo, trabaja dentro de una organización ya creada, con autonomía para plantear proyectos como si fueran suyos (pág. 55).'}
+];
 const PESO = {A:.6, M:.4, B:.2}, NOMBRE = {A:'alta', M:'media', B:'baja'};
 const $ = s => document.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
@@ -235,27 +254,38 @@ const barajarOpciones = d => {
   const orden = fija ? mezclar(idx.slice(0, -1)).concat(idx.length - 1) : mezclar(idx);
   return {...d, o: orden.map(i => d.o[i]), a: orden.indexOf(d.a)};
 };
+// n sin repetir, con más opciones cuanto mayor sea el peso
+const sortear = (lista, n, peso) => lista.map(d => [Math.random() ** (1 / peso(d)), d]).sort((x, y) => y[0] - x[0]).slice(0, n).map(x => x[1]);
 const elegir = modo => {
+  if (modo === 'examen') return sortear(Q, 5, d => PESO[d.p]).concat(sortear(W, 5, d => d.w <= 5 ? .6 : .3));
+  if (modo === 'resp') return mezclar(W);
   if (modo === 'alta') return mezclar(Q.filter(d => d.p === 'A'));
   if (modo === 'prob') return mezclar(Q.filter(d => d.p !== 'B'));
-  if (modo === 'all') return mezclar(Q);
-  // 10 sin repetir, con más opciones cuanto más probable
-  return Q.map(d => [Math.random() ** (1 / PESO[d.p]), d]).sort((x, y) => y[0] - x[0]).slice(0, 10).map(x => x[1]);
+  return mezclar(Q);
 };
+const escrita = d => d.w !== undefined;
 let st = [], done = false;
-const visto = s => done || s.ver || ($('#inst').checked && s.ans !== null);
+const visto = s => done || s.ver || (!escrita(s.d) && $('#inst').checked && s.ans !== null);
+const contestada = s => escrita(s.d) ? s.texto.trim() !== '' : s.ans !== null;
+const puntos = s => escrita(s.d) ? (s.nota || 0) : (s.ans === s.d.a ? 1 : 0);
 function empezar(lista) {
-  st = lista.map(d => ({d: barajarOpciones(d), ans: null, ver: false, pista: false}));
+  st = lista.map(d => escrita(d) ? {d, texto: '', nota: null, ver: false, pista: false} : {d: barajarOpciones(d), ans: null, ver: false, pista: false});
   done = false;
-  $('#qs').replaceChildren(...st.map((_, i) => tarjeta(i)));
-  pie();
+  pintar();
 }
+function pintar() { $('#qs').replaceChildren(...st.map((_, i) => tarjeta(i))); pie(); }
 function tarjeta(i) {
-  const s = st[i], d = s.d, rev = visto(s), c = el('div', 'card');
-  const h = el('div', 'qh');
-  h.append(el('span', '', `Pregunta ${i + 1} de ${st.length} · libro n.º ${d.n}`), el('span', 'tag', 'prob. ' + NOMBRE[d.p]));
+  const s = st[i], d = s.d, rev = visto(s), resp = escrita(d), c = el('div', 'card'), h = el('div', 'qh');
+  h.append(el('span', '', `Pregunta ${i + 1} de ${st.length} · ${resp ? 'responder' : 'tipo test, libro n.º ' + d.n}`),
+    el('span', 'tag', resp ? (d.w <= 5 ? 'ficha 10' : 'extra') : 'prob. ' + NOMBRE[d.p]));
   c.append(h, el('div', 'q', d.q));
-  d.o.forEach((o, j) => {
+  if (resp) {
+    const t = el('textarea');
+    t.id = 'r' + d.w; t.rows = 4; t.value = s.texto; t.readOnly = rev; t.placeholder = 'Escribe con tus palabras';
+    t.setAttribute('aria-label', 'Tu respuesta');
+    t.oninput = () => { s.texto = t.value; pie(); };
+    c.appendChild(t);
+  } else d.o.forEach((o, j) => {
     const b = el('button', 'opt');
     b.type = 'button';
     b.setAttribute('aria-pressed', s.ans === j);
@@ -266,14 +296,25 @@ function tarjeta(i) {
     c.appendChild(b);
   });
   if (s.pista && !rev) c.appendChild(el('div', 'note', 'Pista: ' + d.h));
-  if (rev) {
-    const estado = s.ans === null ? 'Sin contestar.' : s.ans === d.a ? 'Correcta.' : 'Incorrecta.';
-    c.appendChild(el('div', 'exp', `${estado} Es la ${'abcd'[d.a]}). ${d.e}`));
-  } else {
-    const bar = el('div', 'bar');
+  if (!rev) {
+    const bar = el('div', 'bar notas');
     const p = el('button', 'btn sec min', 'Pista'); p.onclick = () => { s.pista = true; redibujar(i); };
     const r = el('button', 'btn sec min', 'Respuesta'); r.onclick = () => { s.ver = true; redibujar(i); };
     bar.append(p, r); c.appendChild(bar);
+  } else if (resp) {
+    c.appendChild(el('div', 'exp', 'Respuesta modelo: ' + d.r));
+    const bar = el('div', 'bar notas');
+    bar.appendChild(el('span', '', 'Compara y puntúate:'));
+    [['Bien', 1], ['A medias', .5], ['Mal', 0]].forEach(([txt, v]) => {
+      const b = el('button', 'btn min' + (s.nota === v ? '' : ' sec'), txt);
+      b.setAttribute('aria-pressed', s.nota === v);
+      b.onclick = () => { s.nota = v; redibujar(i); };
+      bar.appendChild(b);
+    });
+    c.appendChild(bar);
+  } else {
+    const estado = s.ans === null ? 'Sin contestar.' : s.ans === d.a ? 'Correcta.' : 'Incorrecta.';
+    c.appendChild(el('div', 'exp', `${estado} Es la ${'abcd'[d.a]}). ${d.e}`));
   }
   return c;
 }
@@ -284,32 +325,35 @@ function redibujar(i, foco) {
   pie();
 }
 function pie() {
-  const f = $('#fin'), ok = st.filter(s => s.ans === s.d.a).length;
-  const cont = st.filter(s => s.ans !== null).length, mal = cont - ok;
-  const bar = el('div', 'bar');
+  const f = $('#fin'), bar = el('div', 'bar');
+  f.className = done ? 'card' : 'card fin';   // al corregir deja de flotar para no tapar las respuestas
   f.replaceChildren();
   if (done) {
-    f.append(el('div', 'big', (ok / st.length * 10).toFixed(1) + ' / 10'),
-      el('div', '', `${ok} aciertos, ${mal} fallos y ${st.length - cont} sin contestar. Los fallos no restan en esta nota.`));
+    const test = st.filter(s => !escrita(s.d)), resp = st.filter(s => escrita(s.d));
+    const suma = l => l.reduce((t, s) => t + puntos(s), 0);
+    const sin = resp.filter(s => s.nota === null).length;
+    let texto = test.length ? `Tipo test: ${suma(test)} de ${test.length}. ` : '';
+    if (resp.length) texto += `Responder: ${suma(resp)} de ${resp.length}, según tu corrección. ` + (sin ? `Te faltan ${sin} por puntuar. ` : '');
+    f.append(el('div', 'big', (suma(st) / st.length * 10).toFixed(1) + ' / 10'), el('div', '', texto + 'Los fallos no restan en esta nota.'));
     const otro = el('button', 'btn', 'Otro simulacro'); otro.onclick = () => $('#go').click();
     bar.appendChild(otro);
-    const falladas = st.filter(s => s.ans !== s.d.a).map(s => Q[s.d.n - 1]);
+    const falladas = st.filter(s => puntos(s) < 1).map(s => escrita(s.d) ? W[s.d.w - 1] : Q[s.d.n - 1]);
     if (falladas.length) {
       const rep = el('button', 'btn sec', `Repetir las ${falladas.length} falladas`);
       rep.onclick = () => { empezar(mezclar(falladas)); $('#test').scrollIntoView(); };
       bar.appendChild(rep);
     }
   } else {
-    bar.appendChild(el('span', '', `Contestadas ${cont} de ${st.length}`));
+    bar.appendChild(el('span', '', `Contestadas ${st.filter(contestada).length} de ${st.length}`));
     const corr = el('button', 'btn', 'Terminar y ver nota');
-    corr.onclick = () => { done = true; $('#qs').replaceChildren(...st.map((_, i) => tarjeta(i))); pie(); };
+    corr.onclick = () => { done = true; pintar(); };
     bar.appendChild(corr);
   }
   f.appendChild(bar);
 }
 $('#go').onclick = () => empezar(elegir($('#modo').value));
 $('#modo').onchange = () => $('#go').click();
-$('#inst').onchange = () => { $('#qs').replaceChildren(...st.map((_, i) => tarjeta(i))); };
+$('#inst').onchange = pintar;
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
   ['test', 'chuleta', 'estrategia'].forEach(id => { $('#' + id).hidden = id !== b.dataset.v; });
